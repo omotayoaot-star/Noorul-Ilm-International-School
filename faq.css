@@ -1,0 +1,282 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8f5;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    color: green;
+    font-size: 20px;
+}
+
+.logo p {
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+nav a {
+    text-decoration: none;
+    color: green;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    color: orange;
+}
+
+/* BANNER */
+.others-banner {
+    background: linear-gradient(120deg, #142b12, #08751c);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.others-banner h1 {
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.others-banner p {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.others-banner h3 {
+    margin-bottom: 25px;
+}
+
+.others-banner button {
+    background: orange;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.others-banner button:hover {
+    background: white;
+    color: green;
+}
+
+/* INTRODUCTION */
+.others-intro {
+    text-align: center;
+    padding: 65px 10%;
+}
+
+.others-intro h2 {
+    color: green;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.others-intro p {
+    line-height: 1.9;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* FACILITIES */
+.facilities {
+    padding: 60px 7%;
+    background: #eaf3eb;
+    text-align: center;
+}
+
+.facilities h2 {
+    color: green;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.facility-intro {
+    margin-bottom: 40px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.gallery-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.gallery-item h3 {
+    color: green;
+    margin: 15px 0 10px;
+}
+
+.gallery-item p {
+    line-height: 1.7;
+}
+
+/* STUDENT DEVELOPMENT */
+.student-section {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.student-section h2 {
+    color: green;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.student-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.student-card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 10px;
+    border-bottom: 5px solid green;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.student-card h3 {
+    color: green;
+    margin-bottom: 15px;
+}
+
+.student-card p {
+    line-height: 1.8;
+}
+
+/* SCHOOL MESSAGE */
+.school-message {
+    background: linear-gradient(120deg, #142b12, #08751c);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.school-message h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.school-message p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.school-message a {
+    display: inline-block;
+    background: orange;
+    color: white;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.school-message a:hover {
+    background: white;
+    color: green;
+}
+
+/* FOOTER */
+footer {
+    background: #064d22;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    margin-top: 10px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .student-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .logo h2 {
+        font-size: 16px;
+    }
+
+    .others-banner h1 {
+        font-size: 27px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .student-container {
+        grid-template-columns: 1fr;
+    }
+}
