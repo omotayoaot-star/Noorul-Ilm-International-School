@@ -1,8 +1,7 @@
 const form = document.getElementById("contactForm");
 const message = document.getElementById("message");
 
-// Paste your Formspree link here (a separate form from the admissions one is best)
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/omotayoaot@gmail.com";
 
 form.addEventListener("submit", async function (e) {
     e.preventDefault();
