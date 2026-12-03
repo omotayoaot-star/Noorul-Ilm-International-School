@@ -3,23 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Contact | Noorul Ilm International School</title>
     <link rel="stylesheet" href="cota.css">
 </head>
 <body>
-    <div class="logo">
-   <h1>CONTACT</h1>
-   <p>Contact Us</p>
-   <form id registration>
-       <label>NAME:</label>
-    <input type="text" id="fullname"  placeholder="name" required><br><br>
-        <label>E-mail:</label>
-    <input type="text" id="email"  placeholder="E-mail" required><br><br>
-        <label>Phone No:</label>
-    <input type="text" id="phone"  placeholder="number" required><br><br>
-    <textarea name="text" ></textarea><br><br>
-     <button type="submit">Submit Enquriy</button>
+
+<div class="contact">
+    <h1>CONTACT</h1>
+    <p>Contact Us</p>
+
+    <form id="contactForm">
+        <label for="fullname">NAME:</label>
+        <input type="text" id="fullname" placeholder="Enter your name" required>
+
+        <label for="email">E-MAIL:</label>
+        <input type="email" id="email" placeholder="Enter your e-mail" required>
+
+        <label for="phone">PHONE NO:</label>
+        <input type="tel" id="phone" placeholder="e.g. 08012345678"
+               pattern="[0-9]{11}" title="Enter an 11-digit phone number" required>
+
+        <label for="enquiry">MESSAGE:</label>
+        <textarea id="enquiry" rows="5" placeholder="Write your enquiry here" required></textarea>
+
+        <button type="submit">Submit Enquiry</button>
     </form>
+
+    <p id="message"></p>
+
+    <div class="details">
+        <p><strong>Address:</strong> [school address]</p>
+        <p><strong>Phone:</strong> [school phone number]</p>
+        <p><strong>E-mail:</strong> [school e-mail]</p>
     </div>
+
+    <p><a href="index.html">← Back to Home</a></p>
+</div>
+
+<script src="cota.js"></script>
 </body>
 </html>
