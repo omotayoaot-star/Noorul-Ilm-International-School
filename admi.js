@@ -9,10 +9,10 @@ form.addEventListener("submit", async function (e) {
     const button = form.querySelector("button");
 
     const student = {
-        firstName: document.getElementById("firstname").value.trim(),
+        firstName: document.getElementById("fullname").value.trim(),
         middleName: document.getElementById("middlename").value.trim(),
-        surname: document.getElementById("surname").value.trim(),
-        dateOfBirth: document.getElementById("dob").value,
+        surname: document.getElementById("sunname").value.trim(),
+        dateOfBirth: document.getElementById("dod").value,
         class: document.getElementById("class").value,
         stateOfOrigin: document.getElementById("state").value.trim(),
         lga: document.getElementById("local").value.trim(),
