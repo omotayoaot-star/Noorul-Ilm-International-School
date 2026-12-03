@@ -6,25 +6,28 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: white;
-
+    background: linear-gradient(120deg, #27140b, green);
+    background-attachment: fixed;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    padding: 20px;
 }
 
-.logo {
+.contact {
     background: white;
-    width: 400px;
+    width: 100%;
+    max-width: 420px;
     padding: 30px;
     border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
 
 h1 {
     text-align: center;
     color: green;
+    font-size: 24px;
 }
 
 p {
@@ -40,12 +43,24 @@ label {
     color: green;
 }
 
-input, select {
+input, select, textarea {
     width: 100%;
     padding: 12px;
     margin-bottom: 18px;
     border: 1px solid green;
     border-radius: 5px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: darkgreen;
+    box-shadow: 0 0 0 3px rgba(0, 128, 0, 0.2);
 }
 
 button {
@@ -60,10 +75,35 @@ button {
 }
 
 button:hover {
-    background: #28577e;
+    background: darkgreen;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 #message {
     margin-top: 15px;
+    font-weight: bold;
+}
+
+#message.success { color: green; }
+#message.error   { color: #c0392b; }
+
+.details {
+    border-top: 1px solid green;
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+.details p {
+    margin: 6px 0;
+    text-align: left;
+}
+
+.contact a {
+    color: green;
+    text-decoration: none;
     font-weight: bold;
 }
