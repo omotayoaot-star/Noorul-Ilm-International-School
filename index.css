@@ -1,3 +1,10 @@
+:root {
+    --green: #1b7a1b;
+    --dark-green: #0f4d0f;
+    --accent: #e65c00;
+    --dark: #27140b;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -10,104 +17,270 @@ img {
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 70px;
 }
 
 body {
-    background: linear-gradient(120deg, #27140b, green);
+    background: linear-gradient(120deg, var(--dark), green);
     background-attachment: fixed;
+    font-family: Georgia, "Times New Roman", serif;
 }
 
-/* ---------- Header ---------- */
-header {
+.wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- Top strip ---------- */
+.topbar {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 15px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.topbar a {
+    color: white;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.topbar span {
+    margin: 0 15px;
+}
+
+/* ---------- Logo and name ---------- */
+.brand {
+    background: white;
+    padding: 18px 0;
+}
+
+.brand-inner {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 15px 30px;
-    background-color: white;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    gap: 14px;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logo img {
-    width: 75px;
-    height: 75px;
+.brand-inner img {
+    width: 85px;
+    height: 85px;
     object-fit: contain;
 }
 
-.logo-text {
-    display: flex;
-    flex-direction: column;
+.brand-text h1 {
+    color: var(--green);
+    font-size: 32px;
+    line-height: 1.15;
 }
 
-.logo-text h2 {
-    color: #1b7a1b;
-    font-size: 21px;
-}
-
-.logo-text p {
-    color: black;
-    font-size: 15px;
+.brand-text p {
+    color: #222;
     font-style: italic;
-    margin-top: 2px;
+    font-size: 17px;
+    margin-top: 4px;
 }
 
-nav {
+/* ---------- Navigation bar ---------- */
+.navbar {
+    background: #f4f4f4;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    font-family: Arial, sans-serif;
+}
+
+.navbar-inner {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px;
+    align-items: stretch;
+    justify-content: space-between;
 }
 
-nav a {
-    text-decoration: none;
-    color: #1b7a1b;
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: stretch;
+}
+
+.nav-links > li {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.nav-links a,
+.drop-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 22px 16px;
+    color: #222;
     font-size: 15px;
     font-weight: bold;
-    padding: 4px 8px;
-    border-radius: 4px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
 
-nav a:hover,
-nav a:focus-visible {
-    color: darkgreen;
-    background-color: orange;
+.nav-links > li > a:hover,
+.drop-btn:hover,
+.has-dropdown.open > .drop-btn {
+    color: var(--green);
+    background: #e6efe6;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+/* Dropdown (computer) */
+.dropdown {
+    display: none;
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: white;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    border-top: 3px solid var(--green);
+    z-index: 200;
+}
+
+.dropdown a {
+    padding: 14px 18px;
+    font-weight: normal;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown a:hover {
+    background: #e6efe6;
+    color: var(--green);
+}
+
+.has-dropdown.open .dropdown {
+    display: block;
+}
+
+@media (hover: hover) and (min-width: 901px) {
+    .has-dropdown:hover .dropdown {
+        display: block;
+    }
+}
+
+/* Call box */
+.call {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    padding: 0 28px 0 60px;
+    margin-right: -20px;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.call-icon {
+    width: 42px;
+    height: 42px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* Menu button: hidden on computers */
+.menu-toggle {
+    display: none;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+/* ---------- Big photo header ---------- */
+.hero {
+    position: relative;
+    min-height: 75vh;
+    background: url("summer-class.jpg") center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.25));
+}
+
+.hero-content {
+    position: relative;
+    max-width: 700px;
+    padding: 40px 7%;
+}
+
+.hero-content h2 {
+    font-size: 44px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 26px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-light {
+    background: white;
+    color: #ff6900;
+}
+
+.btn:hover {
+    opacity: 0.9;
 }
 
 /* ---------- Sections ---------- */
-.tab,
 .star {
     color: white;
     padding: 65px 7%;
-    min-height: 260px;
-}
-
-.tab {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 12px;
-}
-
-.shop-btn {
-    background: white;
-    color: #ff6900;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 25px;
-    font-weight: bold;
-    cursor: pointer;
 }
 
 .star h2 {
@@ -175,45 +348,116 @@ nav a:focus-visible {
 }
 
 /* ---------- Phones and small tablets ---------- */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
-    header {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
+    .topbar {
+        font-size: 13px;
+    }
+
+    .topbar span {
+        margin: 0 8px;
+    }
+
+    .brand {
+        padding: 12px 0;
+    }
+
+    .brand-inner {
         gap: 10px;
-        padding: 10px;
-        position: static;
     }
 
-    .logo {
+    .brand-inner img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .brand-text h1 {
+        font-size: 19px;
+    }
+
+    .brand-text p {
+        font-size: 13px;
+    }
+
+    .navbar-inner {
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 8px 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 1;
+    }
+
+    .call {
+        order: 2;
+        margin: 0;
+        padding: 8px 14px;
+        border-radius: 30px;
+        clip-path: none;
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .call-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+    }
+
+    .nav-links {
+        order: 3;
+        display: none;
         flex-direction: column;
-        gap: 6px;
+        width: 100%;
+        margin-top: 8px;
+        background: white;
+        border-radius: 8px;
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
     }
 
-    .logo img {
-        width: 70px;
-        height: 70px;
+    .nav-links.open {
+        display: flex;
     }
 
-    .logo-text h2 {
-        font-size: 20px;
+    .nav-links > li {
+        flex-direction: column;
+        border-bottom: 1px solid #eee;
     }
 
-    .logo-text p {
-        font-size: 14px;
+    .nav-links a,
+    .drop-btn {
+        padding: 15px 18px;
+        width: 100%;
+        justify-content: space-between;
     }
 
-    nav {
-        justify-content: center;
-        gap: 8px 12px;
+    .dropdown {
+        position: static;
+        box-shadow: none;
+        border-top: none;
+        background: #f0f7f0;
+        min-width: 0;
     }
 
-    nav a {
-        font-size: 14px;
+    .dropdown a {
+        padding-left: 34px;
     }
 
-    .tab,
+    .hero {
+        min-height: 60vh;
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+    }
+
     .star {
         padding: 40px 5%;
     }
