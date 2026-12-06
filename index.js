@@ -1,4 +1,5 @@
-   const menuBtn   = document.getElementById('menuBtn');
+<script>
+    const menuBtn   = document.getElementById('menuBtn');
     const menuIcon  = document.getElementById('menuIcon');
     const navLinks  = document.getElementById('navLinks');
     const dropItems = document.querySelectorAll('.has-dropdown');
@@ -50,3 +51,4 @@
     window.addEventListener('resize', () => {
         if (window.innerWidth > 900) closeMenu();
     });
+</script>
